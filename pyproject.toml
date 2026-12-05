@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "viva-workspace"
-version = "0.1.0"
+version = "0.2.0"
 description = "Shared source of truth for viva workspace-layout logic (layout map, root-walker, study resolver, canonical outcomes, package naming)."
 readme = "README.md"
 requires-python = ">=3.10"
