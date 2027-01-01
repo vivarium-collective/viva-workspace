@@ -25,6 +25,7 @@ from viva_workspace import (
     study_dir,             # ONE layout-map-aware study resolver (nested + flat)
     canonical_outcomes,    # the LOCKED canonical-run outcome selection
     package_slug,          # canonical viva_<slug> (with pbg_<slug> compat shim)
+    readmodel,             # overview()/inspect(): the shared study read model
 )
 ```
 
@@ -52,6 +53,18 @@ location for a not-yet-created study (pass `must_exist=True` to require existenc
 flagged `canonical: true` if any (last wins), else the newest **completed** run by
 timestamp, else the last run. It is *not* a last-run-wins merge — an older
 `canonical: true` run correctly overrides a newer completed one.
+
+### Read model
+
+`readmodel.overview(paths)` and `readmodel.inspect(paths, name)` shape a
+workspace into plain dicts — the reader vivarium-workbench and viva-chat had each
+reimplemented over the same `study.yaml`. `overview` gives the project name,
+investigations (question, members, saved next action) and a one-line-per-study
+roll-up (status, run count, gate); `inspect` gives one study in full. Authority
+is the locked logic above: a study's `outcomes` is `canonical_outcomes` of the
+canonical run, and its gate is `pipeline_gate.gate_status` (falling back to the
+6-axis `gate_status`). Each run in `inspect` carries its own `outcomes` under
+`grades`, with the canonical run flagged.
 
 ### Package naming
 
