@@ -17,6 +17,7 @@ from .naming import (
     package_slug,
     resolve_package_dir,
 )
+from . import readmodel
 from .outcomes import canonical_outcomes, canonical_run
 from .paths import (
     LAYOUT_DEFAULTS,
@@ -37,6 +38,7 @@ __all__ = [
     "study_dir",
     "canonical_outcomes",
     "canonical_run",
+    "readmodel",
     "package_slug",
     "legacy_package_slug",
     "resolve_package_dir",
